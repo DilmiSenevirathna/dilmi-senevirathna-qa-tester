@@ -89,6 +89,75 @@ const professionalProjects = [
   },
 ];
 
+const commercialProjects = [
+  {
+    title: "Prime",
+    domain: "Fintech · Trading & Payments",
+    summary: "Commercialized stock-exchange style trading and payment product. Managed QA from the beginning through ongoing releases, with focus on financial accuracy and auditability.",
+    tools: ["Postman", "Playwright", "JMeter", "SQL", "Jira", "TestRail"],
+    highlights: [
+      "Validated buy/sell order matching, partial fills and limit orders",
+      "Verified wallet and holdings balances after buy, sell, fee and refund operations",
+      "Tested concurrency, idempotent payment callbacks and KYC flows",
+    ],
+  },
+  {
+    title: "Star Card",
+    domain: "Fintech · Share Conversion & Interest",
+    summary: "Commercialized product converting shares into card-based value and paying interest. Owned QA from the first release with strategy, release testing and production support.",
+    tools: ["Postman", "SQL", "Playwright", "GitHub Actions", "Jira"],
+    highlights: [
+      "Verified interest calculations and payouts against expected-value sheets",
+      "Tested scheduled jobs at month-end and cycle boundaries",
+      "Covered card issuance, activation, statements and reconciliation",
+    ],
+  },
+  {
+    title: "POS Marketplace",
+    domain: "E-commerce · Multi-vendor",
+    summary: "Daraz-style multi-vendor marketplace. Full QA contribution across requirement review, test design, execution of every module, release regression and defect closure.",
+    tools: ["Selenium", "Playwright", "Postman", "JMeter", "Jira"],
+    highlights: [
+      "Validated checkout totals with vouchers, flash sales and delivery fees",
+      "Tested payment failure/retry, order lifecycle, returns and refunds",
+      "Used decision tables and risk-based regression with a reusable smoke pack",
+    ],
+  },
+  {
+    title: "HVibez",
+    domain: "Travel & Hospitality · 100+ Features",
+    summary: "Hotel booking and travel guide platform with 100+ features, requiring structured module-wise coverage and strong regression prioritisation.",
+    tools: ["Selenium", "Playwright", "BrowserStack", "Postman", "JMeter", "Jira"],
+    highlights: [
+      "Tested search, availability calendar, booking, cancellation and refund policies",
+      "Covered multi-language, multi-currency and partner/admin panels",
+      "Used test data matrices for dates, guests and pricing policies",
+    ],
+  },
+  {
+    title: "Avendy",
+    domain: "Retail · Fashion E-commerce",
+    summary: "Online clothing store tested as the individual QA owner from development stage through release readiness.",
+    tools: ["Playwright", "Selenium", "Postman", "BrowserStack", "Jira"],
+    highlights: [
+      "Prepared the test strategy and executed all test cycles independently",
+      "Validated size/colour variants, sale pricing, coupons and exchanges",
+      "Verified responsive behaviour on phone, tablet and desktop",
+    ],
+  },
+  {
+    title: "PMX Product Demo",
+    domain: "E-commerce · Client Demo Platform",
+    summary: "Marketplace application built for client and customer demonstrations, where stability of demo flows was critical.",
+    tools: ["Selenium", "Postman", "JMeter", "BrowserStack", "Jira"],
+    highlights: [
+      "Ran a demo smoke checklist before every presentation",
+      "Tested vendor onboarding, search edge cases and sandbox payments",
+      "Reused POS test assets to speed up coverage",
+    ],
+  },
+];
+
 export const ProfessionalProjects = () => (
   <section id="professional-projects" className="py-24 bg-muted/30">
     <div className="container mx-auto px-4">
@@ -172,6 +241,41 @@ export const ProfessionalProjects = () => (
             </div>
           </Card>
         ))}
+      </div>
+
+      <div className="max-w-6xl mx-auto mt-20">
+        <div className="text-center mb-10">
+          <h3 className="text-2xl md:text-3xl font-bold mb-3">
+            Commercial <span className="gradient-text">QA Projects</span>
+          </h3>
+          <p className="text-muted-foreground max-w-3xl mx-auto">
+            Additional fintech, e-commerce and travel products tested end to end at Commercializer (Pvt) Ltd.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {commercialProjects.map((project) => (
+            <Card key={project.title} className="p-6 border-2 hover:shadow-xl transition-all flex flex-col">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2">{project.domain}</p>
+              <h4 className="text-xl font-bold mb-2">{project.title}</h4>
+              <p className="text-muted-foreground text-sm mb-4">{project.summary}</p>
+              <ul className="space-y-1 text-muted-foreground text-sm mb-4">
+                {project.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                {project.tools.map((tool) => (
+                  <span key={tool} className="px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   </section>
