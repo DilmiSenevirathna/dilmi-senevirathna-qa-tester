@@ -246,7 +246,7 @@ export const ProfessionalProjects = () => (
       <div className="max-w-6xl mx-auto mt-20">
         <div className="text-center mb-10">
           <h3 className="text-2xl md:text-3xl font-bold mb-3">
-            Commercial <span className="gradient-text">QA Projects</span>
+            Commercializer <span className="gradient-text">QA Projects</span>
           </h3>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             Additional fintech, e-commerce and travel products tested end to end at Commercializer (Pvt) Ltd.
